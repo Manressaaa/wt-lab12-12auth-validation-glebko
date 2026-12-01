@@ -1,29 +1,29 @@
 ﻿@page
 @model wt_lab12_12auth_validation_glebko.Pages.LoginModel
 @{
-    ViewData["Title"] = "Р’С…РѕРґ";
+    ViewData["Title"] = "Вход";
 }
 
 <div class="container mt-5">
-    <h1>Р’С…РѕРґ</h1>
+    <h1>Вход</h1>
     <div class="row">
         <div class="col-md-4">
             <form method="post">
                 <div asp-validation-summary="All" class="text-danger"></div>
                 
                 <div class="form-group mb-3">
-                    <label asp-for="Login">Р›РѕРіРёРЅ</label>
+                    <label asp-for="Login">Логин</label>
                     <input asp-for="Login" class="form-control" />
                     <span asp-validation-for="Login" class="text-danger"></span>
                 </div>
                 
                 <div class="form-group mb-3">
-                    <label asp-for="Password">РџР°СЂРѕР»СЊ</label>
+                    <label asp-for="Password">Пароль</label>
                     <input asp-for="Password" type="password" class="form-control" />
                     <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
                 
-                <button type="submit" class="btn btn-primary">Р’РѕР№С‚Рё</button>
+                <button type="submit" class="btn btn-primary">Войти</button>
             </form>
         </div>
     </div>

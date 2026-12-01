@@ -1,14 +1,14 @@
 ﻿@page
 @model wt_lab12_12auth_validation_glebko.Pages.ProfileModel
 @{
-    ViewData["Title"] = "Р›РёС‡РЅС‹Р№ РєР°Р±РёРЅРµС‚";
+    ViewData["Title"] = "Личный кабинет";
 }
 
 <div class="container mt-5">
-    <h1>Р›РёС‡РЅС‹Р№ РєР°Р±РёРЅРµС‚</h1>
-    <p>РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ: <strong>@Model.UserLogin</strong></p>
+    <h1>Личный кабинет</h1>
+    <p>Пользователь: <strong>@Model.UserLogin</strong></p>
     
     <form method="post">
-        <button type="submit" class="btn btn-danger">Р’С‹Р№С‚Рё</button>
+        <button type="submit" class="btn btn-danger">Выйти</button>
     </form>
 </div>
