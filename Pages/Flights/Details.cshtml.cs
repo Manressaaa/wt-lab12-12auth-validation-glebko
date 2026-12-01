@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using wt_lab12_12auth_validation_glebko.Data;
@@ -19,7 +19,7 @@ public class DetailsModel : PageModel
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
-        // Ищем рейс в базе данных по ID
+        // РС‰РµРј СЂРµР№СЃ РІ Р±Р°Р·Рµ РґР°РЅРЅС‹С… РїРѕ ID
         Flight = await _context.Flights.FirstOrDefaultAsync(f => f.nomer_reisa == id);
 
         if (Flight == null)

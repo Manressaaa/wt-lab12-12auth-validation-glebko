@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using wt_lab12_12auth_validation_glebko.Data;
@@ -15,7 +15,7 @@ public class IndexModel : PageModel
         _context = context;
     }
 
-    // Свойство, которое использует ваш Index.cshtml
+    // РЎРІРѕР№СЃС‚РІРѕ, РєРѕС‚РѕСЂРѕРµ РёСЃРїРѕР»СЊР·СѓРµС‚ РІР°С€ Index.cshtml
     public IList<Flight> Flights { get; set; } = default!;
 
     [BindProperty(SupportsGet = true)]
@@ -25,7 +25,7 @@ public class IndexModel : PageModel
     {
         var query = _context.Flights.AsQueryable();
 
-        // Поиск по городам (если ввели в строку поиска)
+        // РџРѕРёСЃРє РїРѕ РіРѕСЂРѕРґР°Рј (РµСЃР»Рё РІРІРµР»Рё РІ СЃС‚СЂРѕРєСѓ РїРѕРёСЃРєР°)
         if (!string.IsNullOrWhiteSpace(Search))
         {
             query = query.Where(p => p.gorod_prilet.Contains(Search) || p.gorod_vilet.Contains(Search));
@@ -34,7 +34,7 @@ public class IndexModel : PageModel
         Flights = await query.OrderBy(p => p.nomer_reisa).ToListAsync();
     }
 
-    // Обработчик для удаления (если добавите кнопку удаления в Index.cshtml)
+    // РћР±СЂР°Р±РѕС‚С‡РёРє РґР»СЏ СѓРґР°Р»РµРЅРёСЏ (РµСЃР»Рё РґРѕР±Р°РІРёС‚Рµ РєРЅРѕРїРєСѓ СѓРґР°Р»РµРЅРёСЏ РІ Index.cshtml)
     public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
         var flight = await _context.Flights.FindAsync(id);

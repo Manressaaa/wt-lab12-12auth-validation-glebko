@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace wt_lab12_12auth_validation_glebko.Pages;
@@ -9,10 +9,10 @@ public class ProfileModel : PageModel
 
     public IActionResult OnGet()
     {
-        // Получаем логин из сессии
+        // РџРѕР»СѓС‡Р°РµРј Р»РѕРіРёРЅ РёР· СЃРµСЃСЃРёРё
         UserLogin = HttpContext.Session.GetString("UserLogin");
 
-        // Если сессии нет — на страницу входа
+        // Р•СЃР»Рё СЃРµСЃСЃРёРё РЅРµС‚ вЂ” РЅР° СЃС‚СЂР°РЅРёС†Сѓ РІС…РѕРґР°
         if (UserLogin == null)
         {
             return RedirectToPage("/Login");
@@ -23,7 +23,7 @@ public class ProfileModel : PageModel
 
     public IActionResult OnPost()
     {
-        // Выход: очищаем сессию
+        // Р’С‹С…РѕРґ: РѕС‡РёС‰Р°РµРј СЃРµСЃСЃРёСЋ
         HttpContext.Session.Clear();
         return RedirectToPage("/Login");
     }

@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
@@ -40,11 +40,11 @@ namespace wt_lab12_12auth_validation_glebko.Migrations
                 columns: new[] { "nomer_reisa", "BaggageWeight", "CreatedAt", "Description", "cena", "dostupno", "gorod_prilet", "gorod_vilet", "mesta", "vremya_vileta" },
                 values: new object[,]
                 {
-                    { 101, 0, new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "", 250m, true, "Горки)", "Нюйорк", 45, new DateTime(2026, 11, 15, 8, 30, 0, 0, DateTimeKind.Utc) },
-                    { 102, 0, new DateTime(2026, 1, 2, 0, 0, 0, 0, DateTimeKind.Utc), "", 180m, true, "Горки", "Минск", 30, new DateTime(2026, 11, 16, 12, 0, 0, 0, DateTimeKind.Utc) },
-                    { 103, 0, new DateTime(2026, 1, 3, 0, 0, 0, 0, DateTimeKind.Utc), "", 400m, false, "Горки", "Москва", 0, new DateTime(2026, 11, 17, 22, 15, 0, 0, DateTimeKind.Utc) },
-                    { 104, 0, new DateTime(2026, 1, 4, 0, 0, 0, 0, DateTimeKind.Utc), "", 300m, true, "Горки", "Гомель", 50, new DateTime(2026, 12, 20, 14, 0, 0, 0, DateTimeKind.Utc) },
-                    { 105, 0, new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Utc), "", 150m, true, "Горки", "Витебск", 20, new DateTime(2026, 12, 25, 6, 45, 0, 0, DateTimeKind.Utc) }
+                    { 101, 0, new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "", 250m, true, "Р“РѕСЂРєРё)", "РќСЋР№РѕСЂРє", 45, new DateTime(2026, 11, 15, 8, 30, 0, 0, DateTimeKind.Utc) },
+                    { 102, 0, new DateTime(2026, 1, 2, 0, 0, 0, 0, DateTimeKind.Utc), "", 180m, true, "Р“РѕСЂРєРё", "РњРёРЅСЃРє", 30, new DateTime(2026, 11, 16, 12, 0, 0, 0, DateTimeKind.Utc) },
+                    { 103, 0, new DateTime(2026, 1, 3, 0, 0, 0, 0, DateTimeKind.Utc), "", 400m, false, "Р“РѕСЂРєРё", "РњРѕСЃРєРІР°", 0, new DateTime(2026, 11, 17, 22, 15, 0, 0, DateTimeKind.Utc) },
+                    { 104, 0, new DateTime(2026, 1, 4, 0, 0, 0, 0, DateTimeKind.Utc), "", 300m, true, "Р“РѕСЂРєРё", "Р“РѕРјРµР»СЊ", 50, new DateTime(2026, 12, 20, 14, 0, 0, 0, DateTimeKind.Utc) },
+                    { 105, 0, new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Utc), "", 150m, true, "Р“РѕСЂРєРё", "Р’РёС‚РµР±СЃРє", 20, new DateTime(2026, 12, 25, 6, 45, 0, 0, DateTimeKind.Utc) }
                 });
         }
 

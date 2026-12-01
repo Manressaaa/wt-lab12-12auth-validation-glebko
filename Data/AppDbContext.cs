@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using wt_lab12_12auth_validation_glebko.Models;
 
 namespace wt_lab12_12auth_validation_glebko.Data;
@@ -13,7 +13,7 @@ public class AppDbContext : DbContext
     public DbSet<Flight> Flights => Set<Flight>();
     public DbSet<User> Users => Set<User>(); 
 
-    // Переносим данные из FlightStore.cs сюда
+    // РџРµСЂРµРЅРѕСЃРёРј РґР°РЅРЅС‹Рµ РёР· FlightStore.cs СЃСЋРґР°
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -24,8 +24,8 @@ public class AppDbContext : DbContext
             new Flight
             {
                 nomer_reisa = 101,
-                gorod_vilet = "Нюйорк",
-                gorod_prilet = "Горки)",
+                gorod_vilet = "РќСЋР№РѕСЂРє",
+                gorod_prilet = "Р“РѕСЂРєРё)",
                 vremya_vileta = new DateTime(2026, 11, 15, 8, 30, 0, DateTimeKind.Utc),
                 cena = 250,
                 mesta = 45,
@@ -35,8 +35,8 @@ public class AppDbContext : DbContext
             new Flight
             {
                 nomer_reisa = 102,
-                gorod_vilet = "Минск",
-                gorod_prilet = "Горки",
+                gorod_vilet = "РњРёРЅСЃРє",
+                gorod_prilet = "Р“РѕСЂРєРё",
                 vremya_vileta = new DateTime(2026, 11, 16, 12, 0, 0, DateTimeKind.Utc),
                 cena = 180,
                 mesta = 30,
@@ -46,8 +46,8 @@ public class AppDbContext : DbContext
             new Flight
             {
                 nomer_reisa = 103,
-                gorod_vilet = "Москва",
-                gorod_prilet = "Горки",
+                gorod_vilet = "РњРѕСЃРєРІР°",
+                gorod_prilet = "Р“РѕСЂРєРё",
                 vremya_vileta = new DateTime(2026, 11, 17, 22, 15, 0, DateTimeKind.Utc),
                 cena = 400,
                 mesta = 0,
@@ -57,8 +57,8 @@ public class AppDbContext : DbContext
             new Flight
             {
                 nomer_reisa = 104,
-                gorod_vilet = "Гомель",
-                gorod_prilet = "Горки",
+                gorod_vilet = "Р“РѕРјРµР»СЊ",
+                gorod_prilet = "Р“РѕСЂРєРё",
                 vremya_vileta = new DateTime(2026, 12, 20, 14, 0, 0, DateTimeKind.Utc),
                 cena = 300,
                 mesta = 50,
@@ -68,8 +68,8 @@ public class AppDbContext : DbContext
             new Flight
             {
                 nomer_reisa = 105,
-                gorod_vilet = "Витебск",
-                gorod_prilet = "Горки",
+                gorod_vilet = "Р’РёС‚РµР±СЃРє",
+                gorod_prilet = "Р“РѕСЂРєРё",
                 vremya_vileta = new DateTime(2026, 12, 25, 6, 45, 0, DateTimeKind.Utc),
                 cena = 150,
                 mesta = 20,

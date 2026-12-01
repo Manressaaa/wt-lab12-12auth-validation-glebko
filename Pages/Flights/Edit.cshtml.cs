@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using wt_lab12_12auth_validation_glebko.Data;
@@ -20,7 +20,7 @@ public class EditModel : PageModel
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
-        // Получаем рейс из базы данных
+        // РџРѕР»СѓС‡Р°РµРј СЂРµР№СЃ РёР· Р±Р°Р·С‹ РґР°РЅРЅС‹С…
         var existing = await _context.Flights.FindAsync(id);
         if (existing == null)
         {
@@ -40,14 +40,14 @@ public class EditModel : PageModel
 
         Flight.vremya_vileta = DateTime.SpecifyKind(Flight.vremya_vileta, DateTimeKind.Utc);
 
-        // Находим существующий рейс в базе
+        // РќР°С…РѕРґРёРј СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ СЂРµР№СЃ РІ Р±Р°Р·Рµ
         var existing = await _context.Flights.FindAsync(Flight.nomer_reisa);
         if (existing == null)
         {
             return NotFound();
         }
 
-        // Обновляем поля
+        // РћР±РЅРѕРІР»СЏРµРј РїРѕР»СЏ
         existing.gorod_vilet = Flight.gorod_vilet;
         existing.gorod_prilet = Flight.gorod_prilet;
         existing.vremya_vileta = Flight.vremya_vileta;
@@ -55,7 +55,7 @@ public class EditModel : PageModel
         existing.mesta = Flight.mesta;
         existing.dostupno = Flight.dostupno;
 
-        // Сохраняем изменения в базе данных!
+        // РЎРѕС…СЂР°РЅСЏРµРј РёР·РјРµРЅРµРЅРёСЏ РІ Р±Р°Р·Рµ РґР°РЅРЅС‹С…!
         await _context.SaveChangesAsync();
 
         return RedirectToPage("./Index");

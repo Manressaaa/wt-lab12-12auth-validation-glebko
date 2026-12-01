@@ -1,7 +1,7 @@
-@page
+﻿@page
 @model wt_lab12_12auth_validation_glebko.Pages.Flights.DetailsModel
 @{
-    ViewData["Title"] = "Детали рейса";
+    ViewData["Title"] = "Р”РµС‚Р°Р»Рё СЂРµР№СЃР°";
 }
 
 <div class="container py-4">
@@ -9,41 +9,41 @@
         <div class="col-md-8">
             <div class="card shadow rounded-4">
                 <div class="card-header bg-primary text-white">
-                    <h2 class="mb-0">Рейс №@Model.Flight.nomer_reisa</h2>
+                    <h2 class="mb-0">Р РµР№СЃ в„–@Model.Flight.nomer_reisa</h2>
                 </div>
                 <div class="card-body">
                     <dl class="row">
-                        <dt class="col-sm-4">Город вылета</dt>
+                        <dt class="col-sm-4">Р“РѕСЂРѕРґ РІС‹Р»РµС‚Р°</dt>
                         <dd class="col-sm-8">@Model.Flight.gorod_vilet</dd>
 
-                        <dt class="col-sm-4">Город прилёта</dt>
+                        <dt class="col-sm-4">Р“РѕСЂРѕРґ РїСЂРёР»С‘С‚Р°</dt>
                         <dd class="col-sm-8">@Model.Flight.gorod_prilet</dd>
 
-                        <dt class="col-sm-4">Время вылета</dt>
+                        <dt class="col-sm-4">Р’СЂРµРјСЏ РІС‹Р»РµС‚Р°</dt>
                         <dd class="col-sm-8">@Model.Flight.vremya_vileta.ToString("dd.MM.yyyy HH:mm")</dd>
 
-                        <dt class="col-sm-4">Цена</dt>
-                        <dd class="col-sm-8"><span class="fs-4 fw-bold text-primary">@Model.Flight.cena руб.</span></dd>
+                        <dt class="col-sm-4">Р¦РµРЅР°</dt>
+                        <dd class="col-sm-8"><span class="fs-4 fw-bold text-primary">@Model.Flight.cena СЂСѓР±.</span></dd>
 
-                        <dt class="col-sm-4">Свободных мест</dt>
+                        <dt class="col-sm-4">РЎРІРѕР±РѕРґРЅС‹С… РјРµСЃС‚</dt>
                         <dd class="col-sm-8">@Model.Flight.mesta</dd>
 
-                        <dt class="col-sm-4">Статус продажи</dt>
+                        <dt class="col-sm-4">РЎС‚Р°С‚СѓСЃ РїСЂРѕРґР°Р¶Рё</dt>
                         <dd class="col-sm-8">
                             @if (Model.Flight.dostupno)
                             {
-                                <span class="badge bg-success">Открыта</span>
+                                <span class="badge bg-success">РћС‚РєСЂС‹С‚Р°</span>
                             }
                             else
                             {
-                                <span class="badge bg-danger">Закрыта</span>
+                                <span class="badge bg-danger">Р—Р°РєСЂС‹С‚Р°</span>
                             }
                         </dd>
                     </dl>
 
                     <div class="d-flex gap-2 mt-3">
-                        <a asp-page="/Flights/Edit" asp-route-id="@Model.Flight.nomer_reisa" class="btn btn-warning">Редактировать</a>
-                        <a asp-page="/Flights/Index" class="btn btn-secondary">Назад к списку</a>
+                        <a asp-page="/Flights/Edit" asp-route-id="@Model.Flight.nomer_reisa" class="btn btn-warning">Р РµРґР°РєС‚РёСЂРѕРІР°С‚СЊ</a>
+                        <a asp-page="/Flights/Index" class="btn btn-secondary">РќР°Р·Р°Рґ Рє СЃРїРёСЃРєСѓ</a>
                     </div>
                 </div>
             </div>

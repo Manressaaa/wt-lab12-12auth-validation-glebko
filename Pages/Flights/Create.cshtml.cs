@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using wt_lab12_12auth_validation_glebko.Data;
 using wt_lab12_12auth_validation_glebko.Models;
@@ -29,7 +29,7 @@ public class CreateModel : PageModel
             return Page();
         }
 
-        // ВОТ ЭТА СТРОКА: Принудительно делаем время UTC
+        // Р’РћРў Р­РўРђ РЎРўР РћРљРђ: РџСЂРёРЅСѓРґРёС‚РµР»СЊРЅРѕ РґРµР»Р°РµРј РІСЂРµРјСЏ UTC
         Flight.vremya_vileta = DateTime.SpecifyKind(Flight.vremya_vileta, DateTimeKind.Utc);
 
         _context.Flights.Add(Flight);

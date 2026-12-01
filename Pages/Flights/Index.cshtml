@@ -1,35 +1,35 @@
-@page
+﻿@page
 @model wt_lab12_12auth_validation_glebko.Pages.Flights.IndexModel
 @{
-    ViewData["Title"] = "Список рейсов";
+    ViewData["Title"] = "РЎРїРёСЃРѕРє СЂРµР№СЃРѕРІ";
 }
 
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="fw-bold">Рейсы авиакомпании</h1>
-            <p class="text-muted">Всего рейсов: @Model.Flights.Count</p>
+            <h1 class="fw-bold">Р РµР№СЃС‹ Р°РІРёР°РєРѕРјРїР°РЅРёРё</h1>
+            <p class="text-muted">Р’СЃРµРіРѕ СЂРµР№СЃРѕРІ: @Model.Flights.Count</p>
         </div>
         <a asp-page="/Flights/Create" class="btn btn-primary">
-            + Добавить рейс
+            + Р”РѕР±Р°РІРёС‚СЊ СЂРµР№СЃ
         </a>
     </div>
 
-    <!-- Форма поиска -->
+    <!-- Р¤РѕСЂРјР° РїРѕРёСЃРєР° -->
     <form method="get" class="mb-4">
         <div class="input-group">
-            <input type="text" name="Search" value="@Model.Search" class="form-control" placeholder="Поиск по городу вылета или прилета...">
-            <button type="submit" class="btn btn-outline-primary">Найти</button>
+            <input type="text" name="Search" value="@Model.Search" class="form-control" placeholder="РџРѕРёСЃРє РїРѕ РіРѕСЂРѕРґСѓ РІС‹Р»РµС‚Р° РёР»Рё РїСЂРёР»РµС‚Р°...">
+            <button type="submit" class="btn btn-outline-primary">РќР°Р№С‚Рё</button>
             @if (!string.IsNullOrWhiteSpace(Model.Search))
             {
-                <a asp-page="/Flights/Index" class="btn btn-outline-secondary">Сбросить</a>
+                <a asp-page="/Flights/Index" class="btn btn-outline-secondary">РЎР±СЂРѕСЃРёС‚СЊ</a>
             }
         </div>
     </form>
 
     @if (Model.Flights.Count == 0)
     {
-        <div class="alert alert-info">Рейсы не найдены.</div>
+        <div class="alert alert-info">Р РµР№СЃС‹ РЅРµ РЅР°Р№РґРµРЅС‹.</div>
     }
     else
     {
@@ -40,44 +40,44 @@
                     <div class="card h-100 shadow-sm rounded-4">
                         <div class="card-body">
                             <span class="badge bg-secondary mb-2">
-                                Рейс №@flight.nomer_reisa
+                                Р РµР№СЃ в„–@flight.nomer_reisa
                             </span>
                             <h5 class="card-title">
-                                @flight.gorod_vilet → @flight.gorod_prilet
+                                @flight.gorod_vilet в†’ @flight.gorod_prilet
                             </h5>
                             <p class="text-muted mb-2">
                                 @flight.vremya_vileta.ToString("dd.MM.yyyy HH:mm")
                             </p>
                             <p class="fs-4 fw-bold text-primary">
-                                @flight.cena руб.
+                                @flight.cena СЂСѓР±.
                             </p>
                             <p>
                                 <span class="badge bg-info text-dark">
-                                    Мест: @flight.mesta
+                                    РњРµСЃС‚: @flight.mesta
                                 </span>
                                 <p>
                                     <span class="badge bg-secondary">
-                                        Багаж: @flight.BaggageWeight кг
+                                        Р‘Р°РіР°Р¶: @flight.BaggageWeight РєРі
                                     </span>
 
                                 @if (flight.dostupno)
                                 {
-                                    <span class="badge bg-success">Продажа открыта</span>
+                                    <span class="badge bg-success">РџСЂРѕРґР°Р¶Р° РѕС‚РєСЂС‹С‚Р°</span>
                                 }
                                 else
                                 {
-                                    <span class="badge bg-danger">Продажа закрыта</span>
+                                    <span class="badge bg-danger">РџСЂРѕРґР°Р¶Р° Р·Р°РєСЂС‹С‚Р°</span>
                                 }
                             </p>
                             <div class="d-flex gap-2">
                                 <a asp-page="/Flights/Details" asp-route-id="@flight.nomer_reisa" class="btn btn-outline-primary btn-sm">
-                                    Подробнее
+                                    РџРѕРґСЂРѕР±РЅРµРµ
                                 </a>
                                 <a asp-page="/Flights/Edit" asp-route-id="@flight.nomer_reisa" class="btn btn-outline-warning btn-sm">
-                                    Редактировать
+                                    Р РµРґР°РєС‚РёСЂРѕРІР°С‚СЊ
                                 </a>
-                                <form method="post" asp-page-handler="Delete" asp-route-id="@flight.nomer_reisa" onsubmit="return confirm('Вы уверены, что хотите удалить этот рейс?');">
-        <button type="submit" class="btn btn-outline-danger btn-sm">Удалить</button>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@flight.nomer_reisa" onsubmit="return confirm('Р’С‹ СѓРІРµСЂРµРЅС‹, С‡С‚Рѕ С…РѕС‚РёС‚Рµ СѓРґР°Р»РёС‚СЊ СЌС‚РѕС‚ СЂРµР№СЃ?');">
+        <button type="submit" class="btn btn-outline-danger btn-sm">РЈРґР°Р»РёС‚СЊ</button>
     </form>
                             </div>
                         </div>
