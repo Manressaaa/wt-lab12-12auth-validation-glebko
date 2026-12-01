@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace wt_lab12_12auth_validation_glebko.Migrations
 {
     /// <inheritdoc />
-    public partial class AddBaggageWeightFinal : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -35,17 +35,36 @@ namespace wt_lab12_12auth_validation_glebko.Migrations
                     table.PrimaryKey("PK_Flights", x => x.nomer_reisa);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "Users",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Login = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    Password = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Users", x => x.Id);
+                });
+
             migrationBuilder.InsertData(
                 table: "Flights",
                 columns: new[] { "nomer_reisa", "BaggageWeight", "CreatedAt", "Description", "cena", "dostupno", "gorod_prilet", "gorod_vilet", "mesta", "vremya_vileta" },
                 values: new object[,]
                 {
-                    { 101, 0, new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "", 250m, true, "Горки)", "Нюйорк", 45, new DateTime(2026, 11, 15, 8, 30, 0, 0, DateTimeKind.Utc) },
-                    { 102, 0, new DateTime(2026, 1, 2, 0, 0, 0, 0, DateTimeKind.Utc), "", 180m, true, "Горки", "Минск", 30, new DateTime(2026, 11, 16, 12, 0, 0, 0, DateTimeKind.Utc) },
-                    { 103, 0, new DateTime(2026, 1, 3, 0, 0, 0, 0, DateTimeKind.Utc), "", 400m, false, "Горки", "Москва", 0, new DateTime(2026, 11, 17, 22, 15, 0, 0, DateTimeKind.Utc) },
-                    { 104, 0, new DateTime(2026, 1, 4, 0, 0, 0, 0, DateTimeKind.Utc), "", 300m, true, "Горки", "Гомель", 50, new DateTime(2026, 12, 20, 14, 0, 0, 0, DateTimeKind.Utc) },
-                    { 105, 0, new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Utc), "", 150m, true, "Горки", "Витебск", 20, new DateTime(2026, 12, 25, 6, 45, 0, 0, DateTimeKind.Utc) }
+                    { 101, 0, new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "", 250m, true, "Р“РѕСЂРєРё)", "РќСЋР№РѕСЂРє", 45, new DateTime(2026, 11, 15, 8, 30, 0, 0, DateTimeKind.Utc) },
+                    { 102, 0, new DateTime(2026, 1, 2, 0, 0, 0, 0, DateTimeKind.Utc), "", 180m, true, "Р“РѕСЂРєРё", "РњРёРЅСЃРє", 30, new DateTime(2026, 11, 16, 12, 0, 0, 0, DateTimeKind.Utc) },
+                    { 103, 0, new DateTime(2026, 1, 3, 0, 0, 0, 0, DateTimeKind.Utc), "", 400m, false, "Р“РѕСЂРєРё", "РњРѕСЃРєРІР°", 0, new DateTime(2026, 11, 17, 22, 15, 0, 0, DateTimeKind.Utc) },
+                    { 104, 0, new DateTime(2026, 1, 4, 0, 0, 0, 0, DateTimeKind.Utc), "", 300m, true, "Р“РѕСЂРєРё", "Р“РѕРјРµР»СЊ", 50, new DateTime(2026, 12, 20, 14, 0, 0, 0, DateTimeKind.Utc) },
+                    { 105, 0, new DateTime(2026, 1, 5, 0, 0, 0, 0, DateTimeKind.Utc), "", 150m, true, "Р“РѕСЂРєРё", "Р’РёС‚РµР±СЃРє", 20, new DateTime(2026, 12, 25, 6, 45, 0, 0, DateTimeKind.Utc) }
                 });
+
+                migrationBuilder.InsertData(
+    table: "Users",
+    columns: new[] { "Id", "Login", "Password" },
+    values: new object[] { 1, "student", "1234" });
         }
 
         /// <inheritdoc />
@@ -53,6 +72,9 @@ namespace wt_lab12_12auth_validation_glebko.Migrations
         {
             migrationBuilder.DropTable(
                 name: "Flights");
+
+            migrationBuilder.DropTable(
+                name: "Users");
         }
     }
 }
