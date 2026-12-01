@@ -1,24 +1,24 @@
-п»ї@page
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Р“Р»Р°РІРЅР°СЏ";
+    ViewData["Title"] = "Главная";
 }
 
 <div class="container py-5">
     <div class="row align-items-center mb-5">
         <div class="col-lg-8">
             <h1 class="display-4 fw-bold text-primary mb-3">
-                РђРІРёР°РєРѕРјРїР°РЅРёСЏ Glebko
+                Авиакомпания Glebko
             </h1>
             <p class="lead text-muted mb-4">
-              РњРѕСЏ Р»СЋР±РёРјР°СЏ Р°РІРёР°РєРѕРјРїР°РЅРёСЏ Рё РІР°С€Р° С‚РѕР¶Рµ!
+              Моя любимая авиакомпания и ваша тоже!
             </p>
             <div class="d-flex gap-2 flex-wrap">
                 <a asp-page="/Flights/Index" class="btn btn-primary btn-lg shadow-sm">
-                    РЎРїРёСЃРѕРє СЂРµР№СЃРѕРІ
+                    Список рейсов
                 </a>
                 <a asp-page="/Flights/Create" class="btn btn-outline-primary btn-lg shadow-sm">
-                    Р”РѕР±Р°РІРёС‚СЊ СЂРµР№СЃ
+                    Добавить рейс
                 </a>
             </div>
         </div>
@@ -28,12 +28,12 @@
         <div class="col-md-4">
             <div class="card h-100 shadow-sm rounded-4 border-0">
                 <div class="card-body text-center">
-                    <h5 class="card-title">Р Р°СЃРїРёСЃР°РЅРёРµ СЂРµР№СЃРѕРІ</h5>
+                    <h5 class="card-title">Расписание рейсов</h5>
                     <p class="card-text text-muted">
-                        Р’СЃРµ СЂРµР№СЃС‹ СЃ РіРѕСЂРѕРґР°РјРё, РІСЂРµРјРµРЅРµРј Рё С†РµРЅРѕР№.
+                        Все рейсы с городами, временем и ценой.
                     </p>
                     <a asp-page="/Flights/Index" class="btn btn-outline-primary">
-                        РџРµСЂРµР№С‚Рё
+                        Перейти
                     </a>
                 </div>
             </div>
@@ -41,12 +41,12 @@
         <div class="col-md-4">
             <div class="card h-100 shadow-sm rounded-4 border-0">
                 <div class="card-body text-center">
-                    <h5 class="card-title">Р”РѕР±Р°РІР»РµРЅРёРµ СЂРµР№СЃР°</h5>
+                    <h5 class="card-title">Добавление рейса</h5>
                     <p class="card-text text-muted">
-                        РЎРѕР·РґР°РІР°Р№С‚Рµ РЅРѕРІС‹Рµ СЂРµР№СЃС‹.
+                        Создавайте новые рейсы.
                     </p>
                     <a asp-page="/Flights/Create" class="btn btn-outline-primary">
-                        Р”РѕР±Р°РІРёС‚СЊ
+                        Добавить
                     </a>
                 </div>
             </div>
@@ -54,12 +54,12 @@
         <div class="col-md-4">
             <div class="card h-100 shadow-sm rounded-4 border-0">
                 <div class="card-body text-center">
-                    <h5 class="card-title">РЈРїСЂР°РІР»РµРЅРёРµ</h5>
+                    <h5 class="card-title">Управление</h5>
                     <p class="card-text text-muted">
-                        Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ Рё РїСЂРѕСЃРјРѕС‚СЂ РґРµС‚Р°Р»РµР№.
+                        Редактирование и просмотр деталей.
                     </p>
                     <a asp-page="/Flights/Index" class="btn btn-outline-primary">
-                        РћС‚РєСЂС‹С‚СЊ СЃРїРёСЃРѕРє
+                        Открыть список
                     </a>
                 </div>
             </div>

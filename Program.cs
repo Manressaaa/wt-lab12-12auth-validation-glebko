@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using wt_lab8_8razor_postgresql_glebko.Data;
+using wt_lab12_12auth_validation_glebko.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // 1. Добавляем Razor Pages
 builder.Services.AddRazorPages();
+builder.Services.AddSession();
 
 // 2. Настройка строки подключения (БД)
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -48,6 +49,9 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+
+app.UseSession();
+
 app.UseAuthorization();
 app.MapRazorPages();
 

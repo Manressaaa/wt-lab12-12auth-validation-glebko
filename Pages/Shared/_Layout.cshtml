@@ -1,13 +1,12 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - wt_lab8_8razor_postgresql_glebko</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - Авиакомпания Glebko</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/wt_lab5_5razor_glebko.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/wt_lab12_12auth_validation_glebko.styles.css" asp-append-version="true" />
 </head>
 <body>
    <header>
@@ -35,6 +34,15 @@
                             <li><a class="dropdown-item" asp-page="/Flights/Create">Добавить рейс</a></li>
                         </ul>
                     </li>
+
+                    <!-- ДОБАВЛЕННЫЕ ССЫЛКИ ДЛЯ АВТОРИЗАЦИИ (Шаг 8) -->
+                    <li class="nav-item">
+                        <a class="nav-link text-warning fw-bold" asp-page="/Login">Войти</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-info" asp-page="/Profile">Личный кабинет</a>
+                    </li>
+
                 </ul>
             </div>
         </div>
@@ -47,7 +55,9 @@
     </div>
 
     <footer class="border-top footer text-muted">
-       
+        <div class="container">
+            &copy; 2026 - Авиакомпания Glebko
+        </div>
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

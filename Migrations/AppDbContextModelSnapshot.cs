@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using wt_lab8_8razor_postgresql_glebko.Data;
+using wt_lab12_12auth_validation_glebko.Data;
 
 #nullable disable
 
-namespace wt_lab8_8razor_postgresql_glebko.Migrations
+namespace wt_lab12_12auth_validation_glebko.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
@@ -22,7 +22,7 @@ namespace wt_lab8_8razor_postgresql_glebko.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("wt_lab8_8razor_postgresql_glebko.Models.Flight", b =>
+            modelBuilder.Entity("wt_lab12_12auth_validation_glebko.Models.Flight", b =>
                 {
                     b.Property<int>("nomer_reisa")
                         .ValueGeneratedOnAdd()
@@ -132,6 +132,29 @@ namespace wt_lab8_8razor_postgresql_glebko.Migrations
                             mesta = 20,
                             vremya_vileta = new DateTime(2026, 12, 25, 6, 45, 0, 0, DateTimeKind.Utc)
                         });
+                });
+
+            modelBuilder.Entity("wt_lab12_12auth_validation_glebko.Models.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Login")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
                 });
 #pragma warning restore 612, 618
         }
