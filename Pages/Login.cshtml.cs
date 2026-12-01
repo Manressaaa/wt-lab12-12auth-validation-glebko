@@ -16,34 +16,34 @@ public class LoginModel : PageModel
     }
 
     [BindProperty]
-    [Required(ErrorMessage = "Р’РІРµРґРёС‚Рµ Р»РѕРіРёРЅ")]
-    [StringLength(50, MinimumLength = 3, ErrorMessage = "Р›РѕРіРёРЅ РґРѕР»Р¶РµРЅ СЃРѕРґРµСЂР¶Р°С‚СЊ РѕС‚ 3 РґРѕ 50 СЃРёРјРІРѕР»РѕРІ")]
+    [Required(ErrorMessage = "Введите логин")]
+    [StringLength(50, MinimumLength = 3, ErrorMessage = "Логин должен содержать от 3 до 50 символов")]
     public string Login { get; set; } = "";
 
     [BindProperty]
-    [Required(ErrorMessage = "Р’РІРµРґРёС‚Рµ РїР°СЂРѕР»СЊ")]
-    [StringLength(100, MinimumLength = 4, ErrorMessage = "РџР°СЂРѕР»СЊ РґРѕР»Р¶РµРЅ СЃРѕРґРµСЂР¶Р°С‚СЊ РЅРµ РјРµРЅРµРµ 4 СЃРёРјРІРѕР»РѕРІ")]
+    [Required(ErrorMessage = "Введите пароль")]
+    [StringLength(100, MinimumLength = 4, ErrorMessage = "Пароль должен содержать не менее 4 символов")]
     public string Password { get; set; } = "";
 
     public async Task<IActionResult> OnPostAsync()
     {
-        // 1. РЎРµСЂРІРµСЂРЅР°СЏ РІР°Р»РёРґР°С†РёСЏ (РїСЂРѕРІРµСЂРєР° ModelState)
+        // 1. Серверная валидация (проверка ModelState)
         if (!ModelState.IsValid)
         {
             return Page();
         }
 
-        // 2. РћР±СЂР°С‰РµРЅРёРµ Рє Р±Р°Р·Рµ РґР°РЅРЅС‹С…
+        // 2. Обращение к базе данных
         var user = await _context.Users
             .FirstOrDefaultAsync(x => x.Login == Login && x.Password == Password);
 
         if (user == null)
         {
-            ModelState.AddModelError("", "РќРµРІРµСЂРЅС‹Р№ Р»РѕРіРёРЅ РёР»Рё РїР°СЂРѕР»СЊ.");
+            ModelState.AddModelError("", "Неверный логин или пароль.");
             return Page();
         }
 
-        // 3. РЎРѕС…СЂР°РЅРµРЅРёРµ РІ Session Рё СЂРµРґРёСЂРµРєС‚
+        // 3. Сохранение в Session и редирект
         HttpContext.Session.SetString("UserLogin", user.Login);
         return RedirectToPage("/Profile");
     }
